@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightEdge Kids Centre | Professional Website</title>
+    <!-- Importing professional and playful fonts for balance -->
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <style>
+        /* --- Global Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f4f4f4; /* Clean background for contrast */
+            /* Added subtle, light sticker/dot pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='www.w3.org fill='%23e0e0e0' fill-opacity='0.4'%3E%3Ccircle cx='50' cy='50' r='3'/%3E%3Ccircle cx='10' cy='10' r='1'/%3E%3Ccircle cx='90' cy='90' r='1'/%3E%3Ccircle cx='90' cy='10' r='2'/%3E%3Ccircle cx='10' cy='90' r='2'/%3E%3C/g%3E%3C/svg%3E");
+            scroll-behavior: smooth; /* Smooth scrolling for single page UX */
+        }
+
+        .container {
+            width: 85%; /* Slightly wider for modern feel */
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        h1, h2, h3 {
+            color: #008080; /* Primary brand teal */
+            margin-bottom: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #FF4500; /* Accent red-orange for CTAs */
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* Hide all "pages" by default, shown via JS */
+        .page {
+            display: none;
+            padding-top: 20px; /* Space below header */
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: #fff;
+            border-bottom: #FFD700 5px solid; /* Thicker, brighter accent border */
+            padding-top: 10px;
+            position: sticky; /* Sticky nav for better UX */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+        }
+
+        #branding img {
+            height: 75px; /* LOGO SIZE INCREASED HERE */
+            vertical-align: middle;
+        }
+
+        #branding h1 {
+            /* Hide the text H1 since the logo image contains text */
+            display: none; 
+        }
+
+        nav ul {
+            float: right;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-left: 30px;
+        }
+
+        nav a {
+            color: #333;
+            font-weight: 600; /* Bolder links for readability */
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #008080; /* Hover effect */
+        }
+        
+        /* Adding child-themed stickers (emojis) via CSS */
+        #nav-home::before { content: '🏠 '; }
+        #nav-gallery::before { content: '🖼️ '; }
+        #nav-contact::before { content: '✉️ '; }
+
+
+        /* --- Hero Section Styling (Homepage Banner) --- */
+        .hero-section {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); /* Base Gradient */
+            padding: 120px 20px; /* More padding for emphasis */
+            text-align: center;
+            border-radius: 10px; /* Softened corners */
+            margin-bottom: 40px;
+            background-size: 200% 200%, auto; /* Prep for animation */
+            animation: subtleGradient 15s ease infinite; /* Subtle animation */
+        }
+
+        /* Keyframe animation for a subtle color shift */
+        @keyframes subtleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem; /* Larger, more prominent headline */
+            margin-bottom: 20px;
+            color: #005f5f; /* Darker teal for contrast */
+        }
+
+        .hero-content p {
+            font-size: 1.3rem; /* Larger supporting text */
+            margin-bottom: 40px;
+            color: #444;
+        }
+
+        /* --- The Booking Button Styling --- */
+        .book-button {
+            display: inline-block;
+            background-color: #FF4500; /* Red-Orange accent */
+            color: white;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 6px 12px rgba(255, 69, 0, 0.3); /* Professional shadow */
+            cursor: pointer;
+        }
+
+        .book-button:hover {
+            background-color: #E9967A;
+            transform: translateY(-3px); /* Subtle hover lift */
+        }
+
+        /* --- About Section Styling --- */
+        .about-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+
+        /* --- Services Table Styling --- */
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden; /* Ensures rounded corners work with table content */
+            margin-bottom: 40px;
+        }
+        .services-table th, .services-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .services-table th {
+            background-color: #008080; /* Teal header background */
+            color: white;
+            font-weight: 600;
+        }
+        .services-table tr:nth-child(even) {
+            background-color: #f9f9f9; /* Zebra striping */
+        }
+        .services-table tr:hover {
+            background-color: #f1f1f1; /* Hover effect for rows */
+        }
+
+        /* --- Testimonials Styling --- */
+        .testimonial {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid #FFD700; /* Yellow accent bar */
+        }
+        .testimonial p {
+            font-style: italic;
+        }
+        .testimonial .author {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            color: #FF4500;
+        }
+
+        /* --- FAQ Section Styling (Accordion) --- */
+        .faq-item {
+            background-color: #fff;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .faq-question {
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #008080;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-size: 1.2rem;
+            color: #FF4500;
+        }
+        .faq-question.active::after {
+            content: '-';
+        }
+        .faq-answer {
+            padding: 15px;
+            display: none; /* Hidden by default */
+            border-top: 1px solid #eee;
+        }
+
+
+        /* --- Gallery Styling --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Better grid layout */
+            gap: 20px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px; /* Consistent height */
+            object-fit: cover; /* Ensures images look good */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.03); /* Zoom effect on hover */
+        }
+
+        /* --- Contact Form Styling --- */
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: #008080;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #005f5f;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #008080;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px; /* More space above footer */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div id="branding">
+                <!-- Image source set to Photo.jpg -->
+                <img src="Photo.jpg" alt="BrightEdge Kids Centre Logo">
+                <h1>BrightEdge Kids Centre</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a id="nav-home" onclick="showPage('home')">Home</a></li>
+                    <li><a id="nav-gallery" onclick="showPage('gallery')">Gallery</a></li>
+                    <li><a id="nav-contact" onclick="showPage('contact')">Contact/Booking</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE CONTENT -->
+    <main id="home" class="page container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to BrightEdge Kids Centre</h1>
+                <p>Providing Holistic Learning and Therapy Sessions for your child's brilliant future!</p>
+                <a onclick="showPage('contact')" class="book-button">Book a Session</a>
+            </div>
+        </section>
+
+        <!-- New Write-up Section -->
+        <section class="about-section">
+            <h2>About Our Centre</h2>
+            <p>BrightEdge Kids Centre is dedicated to nurturing the potential in every child. We believe in a balanced approach that combines academic excellence with emotional and creative well-being. Our expert team offers a safe, stimulating, and supportive environment where children from diverse backgrounds can thrive. From specialized learning support to engaging art therapy sessions, we provide tailored programs to meet the unique needs of your child and help them shine their brightest.</p>
+        </section>
+
+        <h2>Our Services & Offerings</h2>
+        <table class="services-table">
+            <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Brief Description / Benefit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Learning Support</td>
+                    <td>Tailored academic assistance to help children reach their full potential.</td>
+                </tr>
+                <tr>
+                    <td>Therapy Sessions</td>
+                    <td>Professional therapeutic support for emotional and developmental needs.</td>
+                    </tr>
+                <tr>
+                    <td>Holistic Learning</td>
+                    <td>An integrated approach focusing on the whole child—mind, body, and spirit.</td>
+                </tr>
+                <tr>
+                    <td>Tuition & Homework Assistance</td>
+                    <td>Dedicated help with schoolwork, ensuring understanding and building confidence.</td>
+                </tr>
+                <tr>
+                    <td>Art Therapy</td>
+                    <td>Creative expression used as a therapeutic tool for communication and healing.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Parent Testimonials</h2>
+        <div class="testimonial">
+            <p>"BrightEdge Kids Centre has been a game-changer for my son! His confidence has soared."</p>
+            <span class="author">- Happy Parent, Sarah K.</span>
+        </div>
+        <div class="testimonial">
+            <p>"The art therapy sessions are wonderful. It's amazing how much my daughter has opened up."</p>
+            <span class="author">- Grateful Mom, Jane D.</span>
+        </div>
+        <!-- Add more testimonials here -->
+
+        <!-- FAQ Section added back to Home Page -->
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">What are your operating hours?</div>
+            <div class="faq-answer">
+                <p>We are open Monday to Friday from 8:00 AM to 5:00 PM. We also offer limited weekend sessions by appointment.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">How do you handle specific learning difficulties?</div>
+            <div class="faq-answer">
+                <p>Our specialists work one-on-one with children to create an Individualized Learning Plan (ILP) tailored to their specific needs, collaborating closely with parents and schools.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">What are the fees for therapy sessions?</div>
+            <div class="faq-answer">
+                <p>Fees vary depending on the type and duration of the session. Please contact our administration team via the 'Contact/Booking' page for a detailed quote.</p>
+            </div>
+        </div>
+         <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Do you offer nutritional guidance as part of holistic learning?</div>
+            <div class="faq-answer">
+                <p>While we focus on learning and emotional well-being, we can provide resources and connect you with recommended nutritionists in the community.</p>
+            </div>
+        </div>
+         <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">Is the center secure?</div>
+            <div class="faq-answer">
+                <p>Yes, the safety of the children is our top priority. We have secure access systems and all staff are fully vetted and trained in child safety protocols.</p>
+            </div>
+        </div>
+
+
+    </main>
+
+    <!-- GALLERY PAGE CONTENT -->
+    <main id="gallery" class="page container">
+        <h2>Our Fun Moments & Activities</h2>
+        <div class="gallery-grid">
+            <!-- Images sources updated to Image1.jpg, Image2.jpg etc. -->
+            <div class="gallery-item">
+                <img src="Image1.jpg" alt="Activity 1">
+            </div>
+            <div class="gallery-item">
+                <img src="Image2.jpg" alt="Art Therapy">
+            </div>
+            <div class="gallery-item">
+                <img src="Image3.jpg" alt="Learning Support">
+            </div>
+            <div class="gallery-item">
+                <img src="Image4.jpg" alt="Group Session">
+            </div>
+        </div>
+    </main>
+
+    <!-- CONTACT PAGE CONTENT -->
+    <main id="contact" class="page container">
+        <h2>Get in Touch or Book a Session</h2>
+        <p>Fill out the form below to inquire about our services or schedule a visit.</p>
+        
+        <form onsubmit="event.preventDefault(); alert('Form submitted! Note: Backend code is needed to process this form.');">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="service">Interested Service:</label>
+            <select id="service" name="service">
+                <option value="general">General Inquiry</option>
+                <option value="learning">Learning Support</option>
+                <option value="therapy">Therapy Sessions</option>
+                <option value="art">Art Therapy</option>
+            </select>
+            <label for="message">Message/Details:</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <h3>Find us online:</h3>
+        <a href="www.facebook.com" target="_blank">Visit our Facebook Page</a>
+    </main>
+
+
+    <footer>
+        <p>BrightEdge Kids Centre Copyright &copy; 2026</p>
+    </footer>
+
+    <!-- JavaScript to handle single-page navigation & FAQ interaction -->
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            var pages = document.getElementsByClassName('page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].style.display = 'none';
+            }
+            // Show the selected page
+            document.getElementById(pageId).style.display = 'block';
+            // Scroll to top for better UX
+            window.scrollTo(0, 0);
+        }
+
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+            var answer = element.nextElementSibling;
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+            } else {
+                answer.style.display = "block";
+            }
+        }
+        
+        // Show the home page when the script loads
+        showPage('home');
+    </script>
+
+</body>
+</html>
